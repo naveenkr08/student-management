@@ -1,0 +1,61 @@
+{
+  "instance_min_count": 1,
+  "instance_max_count": 3,
+
+  "scaling_rules": [
+    {
+      "metric_type"        : "cpuutil",
+      "threshold"          : 70,
+      "operator"           : ">=",
+      "adjustment"         : "+1",
+      "breach_duration_secs": 60,
+      "cool_down_secs"     : 120
+    },
+    {
+      "metric_type"        : "cpuutil",
+      "threshold"          : 30,
+      "operator"           : "<",
+      "adjustment"         : "-1",
+      "breach_duration_secs": 120,
+      "cool_down_secs"     : 180
+    },
+    {
+      "metric_type"        : "memoryutil",
+      "threshold"          : 80,
+      "operator"           : ">=",
+      "adjustment"         : "+1",
+      "breach_duration_secs": 60,
+      "cool_down_secs"     : 120
+    },
+    {
+      "metric_type"        : "memoryutil",
+      "threshold"          : 40,
+      "operator"           : "<",
+      "adjustment"         : "-1",
+      "breach_duration_secs": 120,
+      "cool_down_secs"     : 180
+    }
+  ],
+
+  "schedules": {
+    "timezone": "Asia/Kolkata",
+    "recurring_schedule": [
+      {
+        "start_time"              : "12:12",
+        "end_time"                : "17:59",
+        "days_of_week"            : [1, 2, 3, 4, 5],
+        "instance_min_count"      : 2,
+        "instance_max_count"      : 5,
+        "initial_min_instance_count": 2
+      },
+      {
+        "start_time"              : "18:00",
+        "end_time"                : "23:59",
+        "days_of_week"            : [1, 2, 3, 4, 5],
+        "instance_min_count"      : 1,
+        "instance_max_count"      : 3,
+        "initial_min_instance_count": 1
+      }
+    ]
+  }
+}

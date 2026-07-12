@@ -1,0 +1,9 @@
+ID,coursename,session,student_ID
+101,SAP CAP,Morning,1
+102,SAP Fiori,Evening,1
+103,JavaScript,Morning,2
+104,Node.js,Evening,3
+105,HANA Database,Morning,4
+106,OData,Evening,5
+107,UI5,Morning,2
+108,Cloud Foundry,Evening,3

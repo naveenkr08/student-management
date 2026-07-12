@@ -1,0 +1,277 @@
+{
+	"_version": "1.84.0",
+	"sap.app": {
+		"id": "com.eventmgmt.eventmanager",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		},
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"dataSources": {
+			"mainService": {
+				"uri": "/event/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"Event-manage": {
+					"semanticObject": "Event",
+					"action": "manage",
+					"title": "{{Event-manage.flpTitle}}",
+					"subTitle": "{{Event-manage.flpSubtitle}}",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "sap-icon://event"
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": true,
+		"dependencies": {
+			"minUI5Version": "1.148.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.fe.templates": {},
+				"sap.f": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.eventmgmt.eventmanager.i18n.i18n",
+					"supportedLocales": [
+						""
+					]
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			}
+		},
+		"routing": {
+			"routes": [
+				{
+					"pattern": ":?query:",
+					"name": "EventsList",
+					"target": [
+						"EventsList"
+					]
+				},
+				{
+					"pattern": "Events({key}):?query:",
+					"name": "EventsObjectPage",
+					"target": [
+						"EventsList",
+						"EventsObjectPage"
+					]
+				},
+				{
+					"pattern": "Events({key})/sessions({sessionKey}):?query:",
+					"name": "SessionsObjectPage",
+					"target": [
+						"EventsList",
+						"EventsObjectPage",
+						"SessionsObjectPage"
+					]
+				},
+				{
+					"pattern": "Events({key})/catering({cateringKey}):?query:",
+					"name": "CateringObjectPage",
+					"target": [
+						"EventsList",
+						"EventsObjectPage",
+						"CateringObjectPage"
+					]
+				},
+				{
+					"pattern": "Events({key})/registrations({registrationKey}):?query:",
+					"name": "RegistrationsObjectPage",
+					"target": [
+						"EventsList",
+						"EventsObjectPage",
+						"RegistrationsObjectPage"
+					]
+				}
+			],
+			"targets": {
+				"EventsList": {
+					"type": "Component",
+					"id": "EventsList",
+					"name": "sap.fe.templates.ListReport",
+					"options": {
+						"settings": {
+							"contextPath": "/Events",
+							"variantManagement": "Page",
+							"initialLoad": true,
+							"views": {
+								"paths": [
+									{
+										"primary": [
+											{
+												"annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#Default"
+											}
+										],
+										"secondary": [
+											{
+												"annotationPath": "com.sap.vocabularies.UI.v1.LineItem"
+											}
+										]
+									}
+								]
+							},
+							"navigation": {
+								"Events": {
+									"detail": {
+										"route": "EventsObjectPage"
+									}
+								}
+							},
+							"controlConfiguration": {
+								"@com.sap.vocabularies.UI.v1.LineItem": {
+									"tableSettings": {
+										"type": "ResponsiveTable",
+										"creatable": true,
+										"deletable": true
+									}
+								}
+							}
+						}
+					},
+					"controlAggregation": "beginColumnPages",
+					"contextPattern": ""
+				},
+				"EventsObjectPage": {
+					"type": "Component",
+					"id": "EventsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"contextPath": "/Events",
+							"editableHeaderContent": false,
+							"navigation": {
+								"sessions": {
+									"detail": {
+										"route": "SessionsObjectPage"
+									}
+								},
+								"catering": {
+									"detail": {
+										"route": "CateringObjectPage"
+									}
+								},
+								"registrations": {
+									"detail": {
+										"route": "RegistrationsObjectPage"
+									}
+								}
+							}
+						}
+					},
+					"controlAggregation": "midColumnPages",
+					"contextPattern": "/Events({key})"
+				},
+				"SessionsObjectPage": {
+					"type": "Component",
+					"id": "SessionsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"contextPath": "/Events/sessions"
+						}
+					},
+					"controlAggregation": "endColumnPages",
+					"contextPattern": "/Events({key})/sessions({sessionKey})"
+				},
+				"CateringObjectPage": {
+					"type": "Component",
+					"id": "CateringObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"contextPath": "/Events/catering"
+						}
+					},
+					"controlAggregation": "endColumnPages",
+					"contextPattern": "/Events({key})/catering({cateringKey})"
+				},
+				"RegistrationsObjectPage": {
+					"type": "Component",
+					"id": "RegistrationsObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"contextPath": "/Events/registrations"
+						}
+					},
+					"controlAggregation": "endColumnPages",
+					"contextPattern": "/Events({key})/registrations({registrationKey})"
+				}
+			},
+			"config": {
+				"flexibleColumnLayout": {
+					"defaultTwoColumnLayoutType": "TwoColumnsBeginExpanded",
+					"defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+				},
+				"routerClass": "sap.f.routing.Router"
+			}
+		},
+		"rootView": {
+			"viewName": "sap.fe.templates.RootContainer.view.Fcl",
+			"type": "XML",
+			"async": true,
+			"id": "appRootView"
+		},
+		"flexBundle": false
+	},
+	"sap.fiori": {
+		"registrationIds": [
+			"Event-manage"
+		],
+		"archeType": "transactional"
+	},
+	"sap.cloud": {
+		"service": "eventconferencemgmtsys.service",
+		"public": true
+	},
+	"sap.fe": {
+		"app": {
+			"enableLazyLoading": true
+		}
+	}
+}

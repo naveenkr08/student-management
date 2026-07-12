@@ -1,0 +1,6 @@
+ID,VenueCode,Name,Location,City,Country,Capacity,Facilities,IsActive
+00000000-0000-0000-0003-000000000001,HALL-A,Grand Conference Hall A,"Floor 3, Building 1, Corporate HQ",Bangalore,India,500,"Projector,Sound System,AC,Wifi,Stage",true
+00000000-0000-0000-0003-000000000002,HALL-B,Seminar Room B,"Floor 2, Building 1, Corporate HQ",Bangalore,India,150,"Projector,Whiteboard,AC,Wifi",true
+00000000-0000-0000-0003-000000000003,HALL-C,Training Lab C,"Floor 1, Building 2, Tech Park",Bangalore,India,60,"PCs,Projector,AC,Wifi",true
+00000000-0000-0000-0003-000000000004,EXT-HYATT,Hyatt Regency Ballroom,"MG Road, Bangalore",Bangalore,India,800,"Stage,AV System,Catering,Parking,Wifi",true
+00000000-0000-0000-0003-000000000005,EXT-ITC,ITC Windsor Conference Centre,"Golf Course Road, Bangalore",Bangalore,India,350,"AV System,Catering,Business Centre,Wifi",true

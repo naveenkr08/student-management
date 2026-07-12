@@ -1,0 +1,22 @@
+ID,EmployeeCode,FirstName,LastName,Email,Department,JobTitle,IsActive
+00000000-0000-0000-0002-000000000001,EMP001,Alice,Johnson,alice@corp.com,Engineering,Senior Developer,true
+00000000-0000-0000-0002-000000000002,EMP002,Bob,Smith,bob@corp.com,Engineering,Tech Lead,true
+00000000-0000-0000-0002-000000000003,EMP003,Carol,Davis,carol@corp.com,HR,HR Manager,true
+00000000-0000-0000-0002-000000000004,EMP004,David,Wilson,david@corp.com,Finance,Finance Analyst,true
+00000000-0000-0000-0002-000000000005,EMP005,Eve,Martinez,eve@corp.com,Sales,Sales Executive,true
+00000000-0000-0000-0002-000000000006,EMP006,Frank,Lee,frank@corp.com,Engineering,DevOps Engineer,true
+00000000-0000-0000-0002-000000000007,EMP007,Grace,Kim,grace@corp.com,Product,Product Manager,true
+00000000-0000-0000-0002-000000000008,EMP008,Henry,Brown,henry@corp.com,Marketing,Marketing Lead,true
+00000000-0000-0000-0002-000000000009,EMP009,Irene,Chen,irene@corp.com,Engineering,SAP Consultant,true
+00000000-0000-0000-0002-000000000010,EMP010,James,Taylor,james@corp.com,Operations,Operations Manager,true
+00000000-0000-0000-0002-000000000011,EMP011,Naveen,Kumar,naveenkrrai74@gmail.com,Engineering,Developer,true
+00000000-0000-0000-0002-000000000012,EMP012,Naveen,Best,naveenthebest9761@gmail.com,Engineering,Developer,true
+00000000-0000-0000-0002-000000000013,EMP013,Ravi,Shankar,ravi@corp.com,Engineering,Full Stack Developer,true
+00000000-0000-0000-0002-000000000014,EMP014,Priya,Nair,priya@corp.com,HR,HR Executive,true
+00000000-0000-0000-0002-000000000015,EMP015,Arjun,Mehta,arjun@corp.com,Finance,Senior Analyst,true
+00000000-0000-0000-0002-000000000016,EMP016,Sneha,Patel,sneha@corp.com,Marketing,Brand Manager,true
+00000000-0000-0000-0002-000000000017,EMP017,Kiran,Reddy,kiran@corp.com,Engineering,SAP Developer,true
+00000000-0000-0000-0002-000000000018,EMP018,Rahul,Sharma,rahul@corp.com,Finance,Senior Accountant,true
+00000000-0000-0000-0002-000000000019,EMP019,Meera,Nair,meera@corp.com,HR,Talent Acquisition,true
+00000000-0000-0000-0020-000000000020,EMP020,Suresh,Kumar,suresh@corp.com,Operations,Project Manager,true
+00000000-0000-0000-0002-000000000021,EMP021,Divya,Menon,divya@corp.com,Engineering,UI Developer,true

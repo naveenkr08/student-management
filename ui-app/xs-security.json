@@ -1,0 +1,8 @@
+
+{
+  "$xsappname":"ui-app",
+  "tenant-mode":"dedicated",
+  "scopes": [],
+  "attributes": [],
+  "role-templates": []
+}

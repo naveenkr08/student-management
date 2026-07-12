@@ -1,0 +1,32 @@
+{
+  "generationParameters": {
+    "generationDate": "Fri Jun 05 2026 05:43:15 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/odata/v4/my/",
+    "appName": "student-app",
+    "appTitle": "student-app",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "sa",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.148.1",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.25.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Student"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "course"
+      }
+    ],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/student-app/webapp/index.html"
+  }
+}

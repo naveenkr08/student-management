@@ -1,0 +1,49 @@
+{
+  "xsappname": "eventconferencemgmtsys",
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.applicationstudio.cloud.sap/**",
+      "https://*.cfapps.us10-001.hana.ondemand.com/**",
+      "https://*.cfapps.us10.hana.ondemand.com/**"
+    ]
+  },
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee"
+    },
+    {
+      "name": "$XSAPPNAME.EventOrganizer",
+      "description": "EventOrganizer"
+    },
+    {
+      "name": "$XSAPPNAME.Administrator",
+      "description": "Administrator"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Employee Role",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "EventOrganizer",
+      "description": "Event Organizer Role",
+      "scope-references": [
+        "$XSAPPNAME.EventOrganizer"
+      ]
+    },
+    {
+      "name": "Administrator",
+      "description": "Administrator Role",
+      "scope-references": [
+        "$XSAPPNAME.Administrator"
+      ]
+    }
+  ]
+}

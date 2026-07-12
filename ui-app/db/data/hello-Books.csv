@@ -1,0 +1,6 @@
+ID,title,genre,publishDate,status,submittedBy,approvedBy,remarks,author_ID
+101,Harry Potter,Fantasy,2026-07-01,Pending,Naveen,,Waiting for approval,1
+102,Clean Code,Programming,2026-07-02,Approved,Ravi,Manager1,Approved successfully,2
+103,The Alchemist,Fiction,2026-07-03,Rejected,Amit,Manager2,Need corrections,3
+104,The Da Vinci Code,Mystery,2026-07-04,Pending,Rahul,,Waiting for manager approval,4
+105,Atomic Habits,Self Help,2026-07-05,Approved,Sneha,Manager1,Approved,5

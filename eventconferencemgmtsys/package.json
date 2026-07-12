@@ -1,0 +1,137 @@
+{
+  "name": "eventconferencemgmtsys",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "test": "jest --passWithNoTests",
+    "build": "cds build --production",
+    "watch-registration-manager": "cds watch --open com.eventmgmt.registrationmanager/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-event-manager": "cds watch --open com.eventmgmt.eventmanager/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap/cds": "^9.9.1",
+    "@sap/logging": "^9.2.1",
+    "@sap/xssec": "^4",
+    "express": "^5.2.1",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.9.1",
+    "cds-plugin-ui5": "^0.13.0",
+    "jest": "^29.7.0"
+  },
+  "cds": {
+    "server": {
+      "index": true
+    },
+    "requires": {
+      "db": {
+        "[production]": {
+          "requires":{
+            "db":{
+              "kind":"hana"
+            },
+            "auth":{
+              "kind":"xsuaa"
+            }
+          }
+        }
+      },
+      "auth": {
+        "kind": "xsuaa",
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "ID": "alice",
+              "roles": [
+                "Employee"
+              ],
+              "attr": {
+                "email": "harishkumar.r@laderatechnology.com"
+              }
+            },
+            "bob": {
+              "password": "bob",
+              "ID": "bob@gmail.com",
+              "roles": [
+                "EventOrganizer"
+              ]
+            },
+            "admin": {
+              "password": "admin",
+              "ID": "admin@gmail.com",
+              "roles": [
+                "Administrator"
+              ]
+            }
+          }
+        },
+        "[hybrid]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "ID": "alice",
+              "roles": [
+                "Employee"
+              ],
+              "attr": {
+                "email": "harishkumar.r@laderatechnology.com"
+              }
+            },
+            "bob": {
+              "password": "bob",
+              "ID": "bob@gmail.com",
+              "roles": [
+                "EventOrganizer"
+              ]
+            },
+            "admin": {
+              "password": "admin",
+              "ID": "admin@gmail.com",
+              "roles": [
+                "Administrator"
+              ]
+            }
+          }
+        }
+      },
+      "audit-log": {
+        "kind": "audit-log",
+        "[development]": {
+          "kind": "audit-log-to-console"
+        },
+        "[hybrid]": {
+          "kind": "audit-log-to-console"
+        }
+      },
+      "alert-notification": {
+        "kind": "rest",
+        "[development]": {
+          "credentials": {}
+        },
+        "[hybrid]": {
+          "credentials": {}
+        }
+      },
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
+    },
+    "features": {
+      "fetch_csrf": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/registration-manager",
+    "app/event-manager"
+  ]
+}

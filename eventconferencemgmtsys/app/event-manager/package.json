@@ -1,0 +1,25 @@
+{
+  "name": "event-manager",
+  "version": "0.0.1",
+  "description": "Manage corporate events and conferences",
+  "keywords": [
+    "ui5",
+    "openui5",
+    "sapui5"
+  ],
+  "main": "webapp/index.html",
+  "devDependencies": {
+    "@sap-ux/eslint-plugin-fiori-tools": "^10.0.0",
+    "@sap/ux-ui5-tooling": "1",
+    "@ui5/cli": "^4.0.33",
+    "eslint": "^10",
+    "ui5-middleware-simpleproxy": "^3.7.0",
+    "ui5-task-zipper": "^3"
+  },
+  "scripts": {
+    "start": "fiori run --open index.html",
+    "build": "ui5 build --clean-dest",
+    "lint": "eslint webapp",
+    "deploy-config": "npx -p @sap/ux-ui5-tooling fiori add deploy-config cf"
+  }
+}

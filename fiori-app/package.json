@@ -1,0 +1,29 @@
+{
+  "name": "fiori-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/cds": "^9.9.2",
+    "@sap/cds-dk": "^10.0.4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-event-app": "cds watch --open ea.eventapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-registrations": "cds watch --open rn.registrations/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-eventapp": "cds watch --open ea.eventapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-organizer-app": "cds watch --open org.organizerapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/event-app",
+    "app/registrations",
+    "app/eventapp",
+    "app/organizer-app"
+  ]
+}
